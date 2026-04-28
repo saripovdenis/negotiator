@@ -38,6 +38,7 @@
     "node": ">=18"
   },
   "scripts": {
+    "bench": "node benchmarks/negotiator.js",
     "lint": "eslint .",
     "test": "mocha --reporter spec --check-leaks test/",
     "test:debug": "mocha --reporter spec --check-leaks --inspect --inspect-brk test/",
