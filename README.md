@@ -24,6 +24,7 @@ var Negotiator = require('negotiator')
 
 ```js
 availableMediaTypes = ['text/html', 'text/plain', 'application/json']
+preparedMediaTypes = Negotiator.prepareMediaTypes(availableMediaTypes)
 
 // The negotiator constructor receives a request object
 negotiator = new Negotiator(request)
@@ -36,7 +37,13 @@ negotiator.mediaTypes()
 negotiator.mediaTypes(availableMediaTypes)
 // -> ['text/html', 'application/json']
 
+negotiator.mediaTypes(preparedMediaTypes)
+// -> ['text/html', 'application/json']
+
 negotiator.mediaType(availableMediaTypes)
+// -> 'text/html'
+
+negotiator.mediaType(preparedMediaTypes)
 // -> 'text/html'
 ```
 
@@ -51,6 +58,11 @@ Returns the most preferred media type from the client.
 ##### mediaType(availableMediaType)
 
 Returns the most preferred media type from a list of available media types.
+
+##### Negotiator.prepareMediaTypes(availableMediaTypes)
+
+Prepare a list of available media types to reuse across requests. The prepared
+value can be passed to `mediaType` and `mediaTypes`.
 
 ##### mediaTypes()
 

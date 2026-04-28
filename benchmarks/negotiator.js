@@ -19,6 +19,7 @@ var acceptRequest = createRequest({accept: accept})
 var charsetRequest = createRequest({'accept-charset': acceptCharset})
 var encodingRequest = createRequest({'accept-encoding': acceptEncoding})
 var languageRequest = createRequest({'accept-language': acceptLanguage})
+var preparedMediaTypes = Negotiator.prepareMediaTypes(mediaTypes)
 
 run([
   {
@@ -31,6 +32,12 @@ run([
     name: 'Accept mediaTypes(available)',
     fn: function () {
       new Negotiator(acceptRequest).mediaTypes(mediaTypes)
+    }
+  },
+  {
+    name: 'Accept mediaTypes(prepared)',
+    fn: function () {
+      new Negotiator(acceptRequest).mediaTypes(preparedMediaTypes)
     }
   },
   {

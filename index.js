@@ -20,6 +20,7 @@ var preferredMediaTypes = require('./lib/mediaType')
 
 module.exports = Negotiator;
 module.exports.Negotiator = Negotiator;
+module.exports.prepareMediaTypes = preferredMediaTypes.prepareMediaTypes;
 
 /**
  * Create a Negotiator instance from a request.

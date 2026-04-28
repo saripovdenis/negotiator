@@ -458,6 +458,38 @@ describe('negotiator.mediaTypes(array)', function () {
   })
 })
 
+describe('Negotiator.prepareMediaTypes()', function () {
+  whenAccept(undefined, function () {
+    it('should prepare available media types', function () {
+      var available = Negotiator.prepareMediaTypes(['application/json', 'text/plain'])
+
+      assert.deepEqual(this.negotiator.mediaTypes(available), ['application/json', 'text/plain'])
+    })
+  })
+
+  whenAccept('text/plain, application/json;q=0.5, text/html, */*;q=0.1', function () {
+    it('should return prepared media types in preferred order', function () {
+      var available = Negotiator.prepareMediaTypes(['application/json', 'text/plain', 'text/html'])
+
+      assert.deepEqual(this.negotiator.mediaTypes(available), ['text/plain', 'text/html', 'application/json'])
+    })
+
+    it('should return the most preferred prepared media type', function () {
+      var available = Negotiator.prepareMediaTypes(['application/json', 'text/plain', 'text/html'])
+
+      assert.strictEqual(this.negotiator.mediaType(available), 'text/plain')
+    })
+  })
+
+  whenAccept('application/json', function () {
+    it('should ignore invalid prepared media types', function () {
+      var available = Negotiator.prepareMediaTypes(['boom', 'application/json'])
+
+      assert.deepEqual(this.negotiator.mediaTypes(available), ['application/json'])
+    })
+  })
+})
+
 function createRequest(headers) {
   var request = {
     headers: {}
