@@ -203,6 +203,12 @@ describe('negotiator.language(array)', function () {
     })
   })
 
+  whenAcceptLanguage('zh, zh-CN;q=0.9', function () {
+    it('should prefer higher quality basic filter match', function () {
+      assert.strictEqual(this.negotiator.language(['zh-CN', 'zh-TW']), 'zh-TW')
+    })
+  })
+
   whenAcceptLanguage('nl;q=0.5, fr, de, en, it, es, pt, no, se, fi, ro', function () {
     it('should use prefer fr over nl', function () {
       assert.strictEqual(this.negotiator.language(['nl', 'fr']), 'fr')
@@ -391,6 +397,18 @@ describe('negotiator.languages(array)', function () {
     it('should prefer es over en-US', function () {
       assert.deepEqual(this.negotiator.languages(['en', 'es']), ['es', 'en'])
       assert.deepEqual(this.negotiator.languages(['en', 'es', 'en-US']), ['es', 'en-US', 'en'])
+    })
+  })
+
+  whenAcceptLanguage('zh, zh-CN;q=0.9', function () {
+    it('should prefer higher quality basic filter match', function () {
+      assert.deepEqual(this.negotiator.languages(['zh-CN', 'zh-TW']), ['zh-TW', 'zh-CN'])
+    })
+  })
+
+  whenAcceptLanguage('en-CA,en;q=0.9,en-GB;q=0.8,en-US;q=0.7,fr;q=0.6,pt;q=0.5,th;q=0.4', function () {
+    it('should prefer higher quality basic filter matches before exact matches', function () {
+      assert.deepEqual(this.negotiator.languages(['en-GB', 'en-US', 'en-x-pirate']), ['en-x-pirate', 'en-GB', 'en-US'])
     })
   })
 

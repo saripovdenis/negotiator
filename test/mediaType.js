@@ -33,6 +33,12 @@ describe('negotiator.mediaType()', function () {
     })
   })
 
+  whenAccept('application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded', function () {
+    it('should return application/ld+json', function () {
+      assert.strictEqual(this.negotiator.mediaType(), 'application/ld+json')
+    })
+  })
+
   whenAccept('text/*', function () {
     it('should return text/*', function () {
       assert.strictEqual(this.negotiator.mediaType(), 'text/*')
@@ -91,6 +97,17 @@ describe('negotiator.mediaType(array)', function () {
       assert.strictEqual(this.negotiator.mediaType(['application/json']), 'application/json')
       assert.strictEqual(this.negotiator.mediaType(['application/json', 'text/html']), 'text/html')
       assert.strictEqual(this.negotiator.mediaType(['text/html', 'application/json']), 'text/html')
+    })
+  })
+
+  whenAccept('application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded', function () {
+    it('should not accept application/ld+json without profile', function () {
+      assert.strictEqual(this.negotiator.mediaType(['application/ld+json']), undefined)
+    })
+
+    it('should accept application/ld+json with profile', function () {
+      assert.strictEqual(this.negotiator.mediaType(['application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded']),
+        'application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded')
     })
   })
 
@@ -172,6 +189,12 @@ describe('negotiator.mediaTypes()', function () {
   whenAccept('text/html;LEVEL=1', function () {
     it('should return text/html;LEVEL=1', function () {
       assert.deepEqual(this.negotiator.mediaTypes(), ['text/html'])
+    })
+  })
+
+  whenAccept('application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded', function () {
+    it('should return application/ld+json', function () {
+      assert.deepEqual(this.negotiator.mediaTypes(), ['application/ld+json'])
     })
   })
 
@@ -275,6 +298,18 @@ describe('negotiator.mediaTypes(array)', function () {
     it('should accept application/xhtml+xml;profile="http://www.wapforum.org/xhtml"', mediaTypesNegotiated(
       ['application/xhtml+xml;profile="http://www.wapforum.org/xhtml"'],
       ['application/xhtml+xml;profile="http://www.wapforum.org/xhtml"']
+    ))
+  })
+
+  whenAccept('application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded', function () {
+    it('should not accept application/ld+json without profile', mediaTypesNegotiated(
+      ['application/ld+json'],
+      []
+    ))
+
+    it('should accept application/ld+json with profile', mediaTypesNegotiated(
+      ['application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded'],
+      ['application/ld+json;profile=http://www.w3.org/ns/json-ld#expanded']
     ))
   })
 
